@@ -6,15 +6,15 @@
 |---|---|---|---|
 | 13–14 Dec | Brief | Answer the open questions in `CONTEXT.md` (1.25 h) | Repo setup, docs, placeholder deploy |
 | 14–16 Dec | Story and puzzle design, then the engine | Gather assets: photos, optional voice clip (1.5 h) | Story outline, puzzle chain, scene engine |
-| 16–17 Dec | Design review | Review story and puzzles, flag anything off (1 h) | Revise the design |
-| 17–18 Dec | v1 build | Native proofread of all text (0.75 h) | All scenes, hints, timer, final reveal |
+| 16–17 Dec | Design review and proofread | Review story and puzzles, flag anything off (1 h), then a native proofread of all story, clue and hint text (0.75 h) | Revise the design, then lock the text |
+| 17–18 Dec | v1 build | | All scenes, hints, timer, final reveal |
 | 18–19 Dec | Owner playtest | Play v1 on phone and TV, take notes (1.5 h) | Fixes |
 | 20–21 Dec | Polish | Second round of feedback (1 h) | Fixes, sound, visual polish |
-| 22 Dec | Blind playtest | Timed test with 2–3 people who don't know the answers (1 h) | Difficulty tuning |
+| 22 Dec | Blind playtest | Timed test with 2–3 people who don't know the answers, plus a 15-minute read of any text changed since the proofread (1 h) | Difficulty tuning |
 | 23 Dec | **Freeze** | QR code or card, hide the physical gift if needed (1 h) | Final check; nothing new after this |
 | 24 Dec | Play | | |
 
-**Owner total: about 9 h.** The asset step can shrink if time is short.
+**Owner total: about 9 h** (1.25 + 1.5 + 1.75 + 1.5 + 1 + 1 + 1). It drops to about 8 h if asset gathering is cut to 3–4 photos.
 
 ## Game structure (v1)
 
@@ -47,9 +47,12 @@
 
 ## Technical approach
 
-- **Static site:** plain HTML, CSS and JavaScript with no framework and no build step. Vercel serves the repo root.
-- **Data-driven scenes:** each scene is a self-contained entry in a scene data file. The engine renders scenes and checks answers, and adding a scene means adding data (see `ADDING-A-SCENE.md`).
-- **Answer checking:** answers are normalised (lowercase, trimmed, accents and spacing removed), then compared as salted SHA-256 hashes. Plain-text answers never ship.
+- **Static site:** plain HTML, CSS and JavaScript with no framework and no build step.
+- **Only `site/` is deployed.** `vercel.json` sets `outputDirectory` to `site`, so `docs/`, the README and helper scripts (such as the answer-hash generator) are never published. Anything players must not see stays outside `site/`.
+- **Data-driven scenes:** each scene is a self-contained entry in a scene data file under `site/`. The engine renders scenes and checks answers, and adding a scene means adding data (see `ADDING-A-SCENE.md`).
+- **Answer checking:** answers are normalised (lowercase, trimmed, accents and spacing removed), then hashed with PBKDF2-SHA-256 (about 100k iterations, per-game salt) via `crypto.subtle`. Plain-text answers never ship.
+  - *Threat model:* the salt ships with the client, so this keeps answers out of a casual View Source rather than making them truly secret. The slow hash makes brute-forcing short answers (for example a 4-digit code) take longer than solving the puzzle, which is enough for a family game.
+  - `crypto.subtle` only works in a secure context (HTTPS or `localhost`), so the game must be served, not opened as a file.
 - **Layout:** works on a large TV screen (cast from a laptop or phone) and on phones. Text is large and readable from a sofa.
 - **State:** `localStorage` with a safe fallback to memory, plus a host-only "reset game" option.
 

@@ -20,7 +20,8 @@ Background and constraints for **POLARIS**, a digital escape room given as a Sec
 - **Everything players see is in Hungarian:** story, clues, hints and UI.
 - Developer docs (this folder), code comments and commit messages are in **English**.
 - The owner is a native Hungarian speaker and proofreads all player-facing text.
-- Answer checks accept input with or without accents (`kulcs` = `kúlcs`), so phone keyboards are never a blocker.
+- Answer checks accept input typed without accents (`szív` = `sziv`, `tükör` = `tukor`), so phone keyboards are never a blocker.
+- Because `o`, `ó`, `ö` and `ő` (and likewise `u`, `ú`, `ü`, `ű`, etc.) become the same letter, no answer may depend on telling them apart (e.g. `öt` vs `ót`).
 
 ## Theme
 
@@ -37,9 +38,10 @@ Background and constraints for **POLARIS**, a digital escape room given as a Sec
 
 ## Constraints
 
-- **Owner time budget:** about 8–8.5 hours for v1.
+- **Owner time budget:** about 9 hours for v1, or about 8 hours if asset gathering is trimmed (breakdown in `PLAN.md`).
 - **Hard deadline:** v1 frozen on **23 Dec 2026**, played on 24 Dec.
 - **Hosting:** Vercel (Hobby plan) as a static site, with no build step. Production URL: `polaris-advent.vercel.app`.
+- **Only the `site/` folder is deployed** (set in `vercel.json`). These docs and any helper scripts stay private even though the site is public.
 - **Repo:** private, because it holds personal details and puzzle solutions.
 - **Cheat-resistance:** answers are never stored in plain text in shipped code, because the recipient may well open View Source.
 

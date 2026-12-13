@@ -8,8 +8,15 @@ Polaris: an advent spy mission. A digital escape room for a Christmas family gam
 
 ## Running locally
 
-It's a static site with no build step. Serve the repo root, for example with `python3 -m http.server 8000`, then open <http://localhost:8000>.
+It's a static site with no build step, and the game lives in `site/`. Serve that folder, for example with `python3 -m http.server 8000 -d site`, then open <http://localhost:8000>.
+
+Opening `site/index.html` directly as a `file://` page **won't work**: the answer checker needs `crypto.subtle`, which browsers only allow on HTTPS or `localhost`, and scene data is loaded with `fetch`.
+
+## Layout
+
+- `site/` holds the game. This is the only folder that gets deployed.
+- `docs/` holds the context, plan and guides. It is never deployed.
 
 ## Deployment
 
-Vercel (Framework Preset: Other, no build command). Every push to `main` deploys to production, and other branches get preview URLs.
+Vercel (Framework Preset: Other, no build command). `vercel.json` sets the output directory to `site`. Every push to `main` deploys to production, and other branches get preview URLs.
