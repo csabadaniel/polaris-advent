@@ -1,6 +1,6 @@
 # Agent instructions
 
-See `README.md` for project intent, priorities and language rules, and the documents it links to under `docs/` (context, plan, scene guide).
+See `README.md` for project intent, priorities and language rules, and the developer docs in the `docs/` folder once it exists.
 
 ## Git
 ### Branches
@@ -46,9 +46,10 @@ Claude-Session: ...
 - When a helper script exists (e.g. for answer hashes), document how to run it here.
 
 ## Conventions
-- Plain HTML, CSS and JavaScript (ES modules allowed), served as-is from the repo root, with `index.html` as the entry point. Developer docs live in `docs/`.
-- Scenes are data-driven: adding a scene means adding a data entry, not changing the engine. Follow `docs/ADDING-A-SCENE.md`.
-- Never ship, commit or write down a puzzle answer in plain text: not in code, comments, docs, commit messages or PR descriptions. Store answers as salted SHA-256 hashes of the normalised answer (lowercase, trimmed, accents and spacing removed), so input is accepted with or without accents.
+- Plain HTML, CSS and JavaScript (ES modules allowed), served as-is from the repo root, with `index.html` as the entry point. Developer docs go in `docs/`.
+- Scenes are data-driven: adding a scene means adding a data entry, not changing the engine.
+- Never ship a puzzle answer in plain text: shipped code, scene data and code comments hold only salted SHA-256 hashes of the normalised answer (lowercase, trimmed, accents and spacing removed), so input is accepted with or without accents. This only stops a casual peek at the page source, which is enough.
+- Plain-text answers are allowed in the developer docs under `docs/`, so the owner has a solution key.
 - Never write the gift recipient's name in the repo; personal details and in-jokes appear only where a puzzle needs them.
 - Design for a group around one big screen: large text readable from a sofa, touch-friendly controls on phones, and respect `prefers-reduced-motion`.
 - Persist game state in `localStorage` with a safe fallback to memory, so a reload never loses progress.
