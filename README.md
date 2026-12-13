@@ -20,3 +20,9 @@ Opening `site/index.html` directly as a `file://` page **won't work**: the answe
 ## Deployment
 
 Vercel (Framework Preset: Other, no build command). `vercel.json` sets the output directory to `site`. Every push to `main` deploys to production, and other branches get preview URLs.
+
+## Language
+
+- Everything players see is in **Hungarian**: story, clues, hints and UI.
+- Everything else is in **English**: developer docs, code identifiers and comments, branch names, commit messages and pull requests.
+- Player-visible strings are Hungarian wherever they are stored, including code and scene data files.
