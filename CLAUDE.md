@@ -1,6 +1,6 @@
 # Agent instructions
 
-See `README.md` for project intent, priorities and language rules, and the developer docs in the `docs/` folder once it exists.
+See `README.md` for project intent, priorities and language rules, and the developer docs in the `docs/` folder.
 
 ## Git
 ### Branches
@@ -41,12 +41,13 @@ Claude-Session: ...
 
 ## Build and test
 - Static site with no build step, no package manager and no dependencies. Do not add a framework, bundler or `package.json` without the owner's agreement.
-- Run locally by serving the repo root: `python3 -m http.server 8000`, then open <http://localhost:8000>.
+- Run locally by serving the `site/` folder: `python3 -m http.server 8000 -d site`, then open <http://localhost:8000>. Opening `site/index.html` directly as a `file://` page won't work: the answer checker needs `crypto.subtle` (HTTPS or `localhost` only) and scene data is loaded with `fetch`.
 - There is no automated test suite or linter yet. Check changes in a browser (headless Chromium via Playwright is fine): no console errors, and the layout works at phone width (about 390 px) and on a 1920×1080 TV screen.
 - When a helper script exists (e.g. for answer hashes), document how to run it here.
 
 ## Conventions
-- Plain HTML, CSS and JavaScript (ES modules allowed), served as-is from the repo root, with `index.html` as the entry point. Developer docs go in `docs/`.
+- Plain HTML, CSS and JavaScript (ES modules allowed), served as-is from `site/`, with `site/index.html` as the entry point. `site/` is the only deployed folder (`vercel.json` sets it as the output directory); everything the game needs must live there.
+- Developer docs go in `docs/`, which is never deployed. Keep anything players must not see, such as solutions, out of `site/`.
 - Scenes are data-driven: adding a scene means adding a data entry, not changing the engine.
 - Never ship a puzzle answer in plain text: shipped code, scene data and code comments hold only salted SHA-256 hashes of the normalised answer (lowercase, trimmed, accents and spacing removed), so input is accepted with or without accents. This only stops a casual peek at the page source, which is enough.
 - Plain-text answers are allowed in the developer docs under `docs/`, so the owner has a solution key.
