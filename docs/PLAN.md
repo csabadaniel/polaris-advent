@@ -5,7 +5,7 @@
 | Date | Milestone | Owner | Claude |
 |---|---|---|---|
 | 13–14 Dec | Brief | Answer the open questions in `CONTEXT.md` (1.25 h) | Repo setup, docs, placeholder deploy |
-| 14–16 Dec | Story and puzzle design, then the engine | Gather assets: photos, optional voice clip (1.5 h) | Story outline, puzzle chain, scene engine |
+| 14–16 Dec | Story and puzzle design, then the engine | Gather assets: photos, optional voice clip (1.5 h) | Story outline, puzzle chain, scene engine; privacy review before anything personal is deployed (see Risks) |
 | 16–17 Dec | Design review and proofread | Review story and puzzles, flag anything off (1 h), then a native proofread of all story, clue and hint text (0.75 h) | Revise the design, then lock the text |
 | 17–18 Dec | v1 build | | All scenes, hints, timer, final reveal |
 | 18–19 Dec | Owner playtest | Play v1 on phone and TV, take notes (1.5 h) | Fixes |
@@ -75,4 +75,5 @@
 | Scope creep before the deadline | Freeze on 23 Dec; extras go on the roadmap |
 | Phone keyboard or accent problems | Accent-insensitive answer checks |
 | Answers visible in the source | Hashed answers |
+| Personal details exposed on the public site (her village, school, dog's name and family locations together could identify her) | Privacy review during design, before any personal content reaches `site/`. Aim for stronger but not excessive protection. Options to weigh: keep identifying details only in hashed answers, vague wording in shown text, an access code printed on the card, and encrypting scene data with that code so it can't be read in View Source without the card |
 | TV or casting issues on the day | Works on a laptop or phone as a fallback; test the setup on 22 Dec |
