@@ -42,7 +42,7 @@ Claude-Session: ...
 ## Build and test
 - Static site with no build step, no package manager and no dependencies. Do not add a framework, bundler or `package.json` without the owner's agreement.
 - Run locally by serving the `site/` folder: `python3 -m http.server 8000 -d site`, then open <http://localhost:8000>. Opening `site/index.html` directly as a `file://` page won't work: the answer checker needs `crypto.subtle` (HTTPS or `localhost` only) and scene data is loaded with `fetch`.
-- There is no automated test suite or linter yet. Check changes in a browser (headless Chromium via Playwright is fine): no console errors, and the layout works at phone width (about 390 px) and on a 1920×1080 TV screen.
+- There is no automated test suite or linter yet. Check changes in a browser (headless Chromium via Playwright is fine): no console errors, and the layout works at phone width (about 390 px, the main target) and on a desktop screen (about 1440×900).
 - When a helper script exists (e.g. for answer hashes), document how to run it here.
 
 ## Conventions
@@ -52,6 +52,7 @@ Claude-Session: ...
 - Never ship a puzzle answer in plain text: shipped code, scene data and code comments hold only salted SHA-256 hashes of the normalised answer (lowercase, trimmed, accents and spacing removed), so input is accepted with or without accents. This only stops a casual peek at the page source, which is enough.
 - Plain-text answers are allowed in the developer docs under `docs/`, so the owner has a solution key.
 - Never write the gift recipient's name in the repo; personal details and in-jokes appear only where a puzzle needs them.
-- Design for a group around one big screen: large text readable from a sofa, touch-friendly controls on phones, and respect `prefers-reduced-motion`.
+- Record locations at area level only (Sopron, Budapest, London, Texas): never villages, schools or addresses, in docs, code or assets.
+- Design mobile first, desktop second, no TV: one column, large tap targets, bold visuals without miniature details (a phone gets passed around), every puzzle solvable by one person on one device, and respect `prefers-reduced-motion`.
 - Persist game state in `localStorage` with a safe fallback to memory, so a reload never loses progress.
 - Keep pages out of search engines (`<meta name="robots" content="noindex, nofollow">`).
