@@ -51,6 +51,7 @@ Only what the puzzles need. Locations are recorded at area level only (see Priva
 ## Goals
 
 - **At least 10–15 minutes of play** for a group of 8. Groups solve faster, so plan for 7–8 puzzles.
+- **Timer of about 20 minutes** that a typical group finishes close to, like her real rooms. A solo player or small group may run over, which the timer allows.
 - Compelling and polished, with a proper escape-room feel: timer, hints, inventory, a final reveal.
 - **The ending is on screen only:** the Polaris signal is restored, followed by a personal message signed by the giver. No physical gift is hidden.
 - **Expandable:** new scenes can be added without touching the engine.

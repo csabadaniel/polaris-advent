@@ -23,7 +23,7 @@
 - **A mix of difficulty:**
   - easy observation and search puzzles that the 10-year-olds and older relatives can lead;
   - medium puzzles (combination locks, ordering);
-  - hard ones aimed at the recipient (ciphers, audio or visual tricks).
+  - hard ones that challenge the recipient but still have a part others can do (ciphers, audio or visual tricks).
 - **A meta-puzzle** that combines one piece from each solved puzzle into the final code.
 - **A final reveal on screen:** the Polaris signal is restored, then a personal message signed by the giver.
 - **Personal content** (family facts, in-jokes) makes the puzzles impossible to google.
@@ -75,5 +75,5 @@
 | Scope creep before the deadline | Freeze on 23 Dec; extras go on the roadmap |
 | Phone keyboard or accent problems | Accent-insensitive answer checks |
 | Answers visible in the source | Hashed answers |
-| Personal details exposed on the public site (her village, school, dog's name and family locations together could identify her) | Privacy review during design, before any personal content reaches `site/`. Aim for stronger but not excessive protection. Options to weigh: keep identifying details only in hashed answers, vague wording in shown text, an access code printed on the card, and encrypting scene data with that code so it can't be read in View Source without the card |
+| Personal details exposed on the public site (her home area, interests, dog's name and the family's locations together could identify her) | Privacy review during design, before any personal content reaches `site/`. Aim for stronger but not excessive protection. Options to weigh: keep identifying details only in hashed answers, vague wording in shown text, an access code printed on the card, and encrypting scene data with that code so it can't be read in View Source without the card |
 | Played alone or in a small group | Every puzzle solvable by one person on one device; tiered hints; include a solo run in the 22 Dec playtest |
