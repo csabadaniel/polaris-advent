@@ -1,0 +1,78 @@
+{
+  "_comment": "Game source: every player-facing text of the story lives here. Stages are played in order. A stage with a riddle lists its accepted answers; the last stage has no riddle. Build with: node tools/build.mjs (see docs/ADDING-A-SCENE.md).",
+  "iterations": 600000,
+  "stages": [
+    {
+      "name": "intro and star map",
+      "screens": [
+        {
+          "type": "story",
+          "title": "Szigorúan titkos",
+          "text": [
+            "Ügynökök, itt a Központ. Rendkívüli helyzet van.",
+            "Ma hajnalban elhallgatott a POLARIS: a titkos jeladó, amely a Sarkcsillag fényét követve vezeti célba a karácsonyi küldeményeket.",
+            "Ha karácsony estig nem szól újra, a csomagok eltévednek Budapest és London között, és mind Texasban kötnek ki."
+          ],
+          "images": [
+            { "src": "assets/landmarks/budapest-orszaghaz.svg", "alt": "Budapest, Országház" },
+            { "src": "assets/landmarks/london-big-ben.svg", "alt": "London, Big Ben" },
+            { "src": "assets/landmarks/texas-alamo.svg", "alt": "Texas, Alamo" }
+          ],
+          "button": "Elfogadjuk a küldetést"
+        },
+        {
+          "type": "story",
+          "title": "Az utolsó adás",
+          "text": [
+            "Mielőtt elhallgatott, a jeladó még elküldött egy képet az éjszakai égboltról.",
+            "Újraindítani csak jelszóval lehet, és a jelszót valaki elrejtette ezen a képen: minden fényes csillag mellé írt egy szótagot.",
+            "Ha a jó csillagokat a jó sorrendben olvassátok össze, megkapjátok a jelszót."
+          ],
+          "button": "Mutasd a képet"
+        },
+        {
+          "type": "riddle",
+          "title": "Csillagtérkép",
+          "text": [
+            "Keressétek meg a Göncölszekeret! Kezdjétek a rúd végén, haladjatok csillagról csillagra a szekér felé, majd járjátok körbe a szekeret.",
+            "A szekér utolsó két csillaga a két mutatócsillag. Vonalukat meghosszabbítva a Sarkcsillaghoz értek: ott ér véget a jelszó.",
+            "Koppintsatok a csillagokra, hogy megjelöljétek az utat."
+          ],
+          "image": { "file": "art/starmap.svg", "alt": "Csillagtérkép az északi égboltról, minden fényes csillag mellett egy szótaggal" },
+          "hints": [
+            "A Göncölszekér hét fényes csillagból áll: négy csillag a szekér, három a rúdja. Olyan, mint egy nagy merőkanál. A kép alsó felében keressétek.",
+            "A rúd vége a szekértől legtávolabbi csillag, bal alul. Onnan három lépés a szekérig, aztán körbe a szekér sarkain úgy, hogy a két mutatócsillag maradjon a végére.",
+            "A mutatócsillagok vonalát hosszabbítsátok meg felfelé: a kép tetején álló fényes csillag a Sarkcsillag. A jelszó háromszavas mondat, és így kezdődik: VI-LÁ-…"
+          ],
+          "prompt": "A jelszó"
+        }
+      ],
+      "answers": ["Világítson a Sarkcsillag", "Világítson Sarkcsillag"]
+    },
+    {
+      "name": "outro",
+      "screens": [
+        {
+          "type": "story",
+          "art": "signal",
+          "title": "Jel helyreállítva",
+          "text": [
+            "Bip… bip… biiip! A jeladó a Sarkcsillagra állt, és újra sugároz.",
+            "Szép munka, ügynökök! A POLARIS ismét ragyog, a karácsonyi küldemények elindulhatnak Budapestről, Londonból és Texasból is.",
+            "A Központ köszöni a szolgálatotokat. Érkezett még egy üzenet: kifejezetten nektek szól."
+          ],
+          "button": "Üzenet megnyitása"
+        },
+        {
+          "type": "message",
+          "title": "Személyes üzenet",
+          "text": [
+            "[HELYŐRZŐ – ide kerül a személyes üzenet.]"
+          ],
+          "signature": "[Aláírás]",
+          "footer": "Küldetés teljesítve"
+        }
+      ]
+    }
+  ]
+}

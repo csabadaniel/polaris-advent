@@ -1,0 +1,134 @@
+{
+  "_comment": "Star map for the first riddle. Positions are real (J2000 right ascension and declination in degrees). Every star with a label can be tapped. The password is read along the Big Dipper from the end of the handle, then Polaris. Regenerate the picture with: node tools/starmap.mjs",
+  "alt": "Csillagtérkép az északi égboltról, minden fényes csillag mellett egy szótaggal",
+  "stars": [
+    {
+      "name": "Alkaid",
+      "ra": 206.89,
+      "dec": 49.31,
+      "mag": 1.9,
+      "label": "VI",
+      "at": "s"
+    },
+    {
+      "name": "Mizar",
+      "ra": 200.98,
+      "dec": 54.93,
+      "mag": 2.2,
+      "label": "LÁ",
+      "at": "s"
+    },
+    {
+      "name": "Alioth",
+      "ra": 193.51,
+      "dec": 55.96,
+      "mag": 1.8,
+      "label": "GÍT",
+      "at": "s"
+    },
+    {
+      "name": "Megrez",
+      "ra": 183.86,
+      "dec": 57.03,
+      "mag": 2.4,
+      "label": "SON",
+      "at": "n"
+    },
+    {
+      "name": "Phecda",
+      "ra": 178.46,
+      "dec": 53.69,
+      "mag": 2.4,
+      "label": "A",
+      "at": "s"
+    },
+    {
+      "name": "Merak",
+      "ra": 165.46,
+      "dec": 56.38,
+      "mag": 2.4,
+      "label": "SARK",
+      "at": "e"
+    },
+    {
+      "name": "Dubhe",
+      "ra": 165.93,
+      "dec": 61.75,
+      "mag": 1.8,
+      "label": "CSIL",
+      "at": "e"
+    },
+    {
+      "name": "Polaris",
+      "ra": 37.95,
+      "dec": 89.26,
+      "mag": 1.6,
+      "label": "LAG",
+      "at": "e"
+    },
+    {
+      "name": "Kochab",
+      "ra": 222.68,
+      "dec": 74.16,
+      "mag": 2.1,
+      "label": "SZÁN",
+      "at": "e"
+    },
+    {
+      "name": "Pherkad",
+      "ra": 230.18,
+      "dec": 71.83,
+      "mag": 3.0,
+      "label": "FA",
+      "at": "s"
+    },
+    {
+      "name": "Eta UMi",
+      "ra": 244.38,
+      "dec": 75.76,
+      "mag": 4.4,
+      "label": "JEL",
+      "at": "w"
+    },
+    {
+      "name": "Zeta UMi",
+      "ra": 236.01,
+      "dec": 77.79,
+      "mag": 4.3,
+      "label": "ÉJ",
+      "at": "e"
+    },
+    {
+      "name": "Eps UMi",
+      "ra": 251.49,
+      "dec": 82.04,
+      "mag": 4.2,
+      "label": "DIÓ",
+      "at": "w"
+    },
+    {
+      "name": "Yildun",
+      "ra": 263.05,
+      "dec": 86.59,
+      "mag": 4.4,
+      "label": "MÉZ",
+      "at": "w"
+    },
+    {
+      "name": "Thuban",
+      "ra": 211.1,
+      "dec": 64.38,
+      "mag": 3.7,
+      "label": "CSO",
+      "at": "w"
+    },
+    {
+      "name": "Kappa Dra",
+      "ra": 188.37,
+      "dec": 69.79,
+      "mag": 3.9,
+      "label": "KA",
+      "at": "w"
+    }
+  ]
+}
