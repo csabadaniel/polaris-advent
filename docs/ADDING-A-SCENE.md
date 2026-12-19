@@ -1,12 +1,12 @@
 # Adding a scene
 
-> **Stub.** This guide will be filled in once the scene engine exists (planned for 14–16 Dec).
+> **Stub.** This guide will be filled in during iteration 1, once the engine and build script exist (see `PLAN.md`).
 
 It will cover:
 
-- where scene data lives and the fields of a scene entry;
-- how to generate the hash for an answer (a small helper script will be included);
+- the format of a riddle source in `scenes/` (story text, riddle, hints, accepted answers);
+- how to run the build script in `tools/` to encrypt the sources into `site/`, and how to generate access codes;
 - how to write tiered hints;
-- how to connect a scene into the puzzle chain and the meta-puzzle;
-- the template for outdoor stages;
-- how to test a new scene locally before pushing.
+- how to connect a riddle into the story and, later, into parallel tracks and the meta riddle;
+- choosing answers that follow the author rules in `SECURITY.md`;
+- how to test a new riddle locally before pushing.
