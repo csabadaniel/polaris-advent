@@ -1,79 +1,87 @@
 # Plan
 
+## Approach: iterative
+
+The game is built one riddle at a time. Every iteration ships a **complete, playable game** (intro, all riddles so far, outro) to a Vercel preview for testing, so the game is releasable at any point and the freeze date never depends on finishing a fixed number of puzzles.
+
+1. **Iteration 1:** the engine, the encryption pipeline, and the story's **intro, one riddle and the outro**. Deployed for testing.
+2. **Iterations 2 onwards:** add one riddle each, and adjust the story (intro, links between riddles, outro) as it grows. Deployed for testing after each one.
+3. **Freeze:** whatever has been tested by 23 Dec ships. Nothing new after that.
+
 ## Timeline
+
+The release date does not change: freeze on **23 Dec 2026**, play on **24 Dec**.
 
 | Date | Milestone | Owner | Claude |
 |---|---|---|---|
-| 13–14 Dec | Brief | Answer the open questions in `CONTEXT.md` (1.25 h) | Repo setup, docs, placeholder deploy |
-| 14–16 Dec | Story and puzzle design, then the engine | Optional assets: photos to replace the drawn landmarks, a voice clip for the ending (up to 1.5 h) | Story outline, puzzle chain, scene engine; privacy review before anything personal is deployed (see Risks) |
-| 16–17 Dec | Design review and proofread | Review story and puzzles, flag anything off (1 h), then a native proofread of all story, clue and hint text (0.75 h) | Revise the design, then lock the text |
-| 17–18 Dec | v1 build | | All scenes, hints, timer, final reveal |
-| 18–19 Dec | Owner playtest | Play v1 on a phone and a computer, take notes (1.5 h) | Fixes |
-| 20–21 Dec | Polish | Second round of feedback (1 h) | Fixes, sound, visual polish |
-| 22 Dec | Blind playtest | Timed test with 2–3 people who don't know the answers, plus a 15-minute read of any text changed since the proofread (1 h) | Difficulty tuning |
-| 23 Dec | **Freeze** | QR code and card (1 h) | Final check; nothing new after this |
+| 19 Dec | Re-plan | Approve the new plan and security design | Plan, privacy clean-up, security design (`SECURITY.md`) |
+| 19–20 Dec | **Iteration 1** | Proofread intro, riddle and outro; play the preview on a phone (about 45 min) | Engine, build script, story outline, riddle 1, preview deploy |
+| 20–22 Dec | **Iterations 2…n**, one riddle each | Proofread and play each preview (about 30 min per riddle) | Next riddle, story tweaks, hints, escape-room features as time allows |
+| 22 Dec | Blind playtest | Timed test with 2–3 people who don't know the answers, including a solo run (about 1 h) | Difficulty tuning, fixes |
+| 23 Dec | **Freeze** | Print the card with the QR code and final access code (about 1 h) | Final access code, final build, check on phone and desktop; nothing new after this |
 | 24 Dec | Play | | |
 
-**Owner total: about 9 h** (1.25 + 1.5 + 1.75 + 1.5 + 1 + 1 + 1). It drops to about 7.5 h if the optional assets are skipped.
+**Target:** 4–6 riddles by the freeze. **Minimum:** iteration 1, polished.
 
-## Game structure (v1)
+## Iteration 1 scope
 
-- **Intro briefing:** a mission message read aloud that sets the stakes.
-- **7–8 puzzles in parallel tracks.** Two or three are open at once, so a group can split up, and each is still solvable alone on one device.
-- **A mix of difficulty:**
-  - easy observation and search puzzles that the 10-year-olds and older relatives can lead;
-  - medium puzzles (combination locks, ordering);
-  - hard ones that challenge the recipient but still have a part others can do (ciphers, audio or visual tricks).
-- **A meta-puzzle** that combines one piece from each solved puzzle into the final code.
-- **A final reveal on screen:** the Polaris signal is restored, then a personal message signed by the giver.
-- **Personal content** (family facts, in-jokes) makes the puzzles impossible to google.
+- **Landing page:** generic and readable, asks for the access code (or takes it from the QR link). No personal content.
+- **Engine:** loads the encrypted game file, unlocks stages with the card and the answers (see `SECURITY.md`), renders story and riddle screens from data, saves progress in `localStorage` with a memory fallback, and has a host-only reset.
+- **Build script** in `tools/`: encrypts the riddle sources in `scenes/` into `site/`, and generates access codes.
+- **Story:** the intro briefing, one riddle with tiered hints, and an outro that already works as an ending (the Polaris signal restored, then a personal message from the giver).
+- **Checks:** no console errors, works at about 390 px and at about 1440×900, `prefers-reduced-motion` respected, PBKDF2 cost measured on a phone.
 
-### Example puzzle types
+## Later iterations
 
-- Clickable image search with hidden objects.
-- A substitution or keyword cipher where the key is something personal.
-- A combination lock whose digits are scattered across earlier scenes.
-- Morse in an audio clip, or a message hidden in an image.
-- A logic or ordering puzzle driven by story clues.
-- A Hungarian word puzzle built on digraphs (`gy`, `sz`, `zs`) or accented letters.
+Each one adds a riddle and, if there is time, one feature, in roughly this order:
 
-## Escape-room features
+1. Tiered hints (if not complete in iteration 1).
+2. A countdown timer that can run over, with a +1 minute penalty per hint.
+3. An inventory of found items and codes.
+4. Parallel riddles (two or three open at once) so a group can split up.
+5. A meta riddle that combines pieces from earlier riddles into the final code.
+6. Sound cues on success and failure, with a mute toggle.
 
-- A countdown timer that can run over time, so the group always finishes.
-- Hints in tiers, each costing a +1 minute penalty.
-- An inventory of found items and codes.
-- Sound cues on success and failure (with a mute toggle).
-- Progress saved in the browser, so a reload doesn't lose the game.
+### Riddle mix
+
+Aim for a spread across iterations:
+
+- easy observation and search riddles that children and older relatives can lead;
+- medium ones (combination locks, ordering);
+- hard ones that challenge an experienced solver but still have a part others can do (ciphers, audio or visual tricks).
+
+Example types: a clickable image search, a keyword cipher, a lock whose pieces are scattered across earlier screens, Morse in audio, a logic or ordering puzzle, a Hungarian word puzzle built on digraphs (`gy`, `sz`, `zs`).
+
+Answers must follow the author rules in `SECURITY.md` (no gate that is only a short number).
 
 ## Technical approach
 
-- **Static site:** plain HTML, CSS and JavaScript with no framework and no build step.
-- **Only `site/` is deployed.** `vercel.json` sets `outputDirectory` to `site`, so `docs/`, the README and helper scripts (such as the answer-hash generator) are never published. Anything players must not see stays outside `site/`.
-- **Data-driven scenes:** each scene is a self-contained entry in a scene data file under `site/`. The engine renders scenes and checks answers, and adding a scene means adding data (see `ADDING-A-SCENE.md`).
-- **Answer checking:** answers are normalised (lowercase, trimmed, accents and spacing removed), then hashed with PBKDF2-SHA-256 (about 100k iterations, per-game salt) via `crypto.subtle`. Plain-text answers never ship.
-  - *Threat model:* the salt ships with the client, so this keeps answers out of a casual View Source rather than making them truly secret. The slow hash makes brute-forcing short answers (for example a 4-digit code) take longer than solving the puzzle, which is enough for a family game.
-  - `crypto.subtle` only works in a secure context (HTTPS or `localhost`), so the game must be served, not opened as a file.
-- **Layout:** mobile first (about 390 px, portrait), desktop second, no TV. One column, large tap targets, short text chunks, and bold visuals that work when a phone is passed around.
-- **State:** `localStorage` with a safe fallback to memory, plus a host-only "reset game" option.
+- **Static site:** plain HTML, CSS and JavaScript with no framework and no build step on Vercel.
+- **Only `site/` is deployed.** `vercel.json` sets `outputDirectory` to `site`, so `docs/`, `scenes/`, `tools/` and the README are never published.
+- **Data-driven scenes:** riddle sources live in `scenes/` and are encrypted into one game file in `site/`. Adding a riddle means adding data and rebuilding, not changing the engine (see `ADDING-A-SCENE.md`).
+- **Answer checking and content protection:** all content is encrypted with AES-256-GCM. The card's access code opens the start, and each answer unlocks the next stage through PBKDF2-derived keys, so no answer or answer hash ships. Full design and threat model in `SECURITY.md`.
+- **Secure context:** `crypto.subtle` only works over HTTPS or on `localhost`, so the game must be served, not opened as a file.
+- **Layout:** mobile first (about 390 px, portrait), desktop second, no TV. One column, large tap targets, short text chunks, bold visuals that work when a phone is passed around.
 
 ## Expansion roadmap (after v1)
 
-1. **More indoor scenes**, added as new scene entries.
+1. **More riddles**, added as new scene entries.
 2. **Outdoor stages:**
-   - *Recommended:* the answer can only be found at the location (a date on a plaque, a word on a sign, the number of steps). No GPS is needed.
-   - *Optional:* a GPS check-in that unlocks the stage within about 50 m. Needs location permission, and is less reliable.
+   - *Recommended:* the answer can only be found at the location (a date on a plaque, a word on a sign). No GPS needed.
+   - *Optional:* a GPS check-in within about 50 m. Needs location permission and is less reliable.
    - Short, well-lit routes, since it gets dark around 16:00 in December.
-   - About 30–45 minutes of owner time per location to scout it and record the clue.
 3. **Reuse:** the engine is theme-agnostic, so a future game could reuse it with new scene data.
 
 ## Risks
 
 | Risk | Mitigation |
 |---|---|
-| Too easy for an experienced solver | Blind playtest on 22 Dec, plus an optional hard bonus puzzle |
-| Some players left out | Parallel tracks and puzzles at mixed difficulty |
-| Scope creep before the deadline | Freeze on 23 Dec; extras go on the roadmap |
-| Phone keyboard or accent problems | Accent-insensitive answer checks |
-| Answers visible in the source | Hashed answers |
-| Personal details exposed on the public site (her home area, interests, dog's name and the family's locations together could identify her) | Privacy review during design, before any personal content reaches `site/`. Aim for stronger but not excessive protection. Options to weigh: keep identifying details only in hashed answers, vague wording in shown text, an access code printed on the card, and encrypting scene data with that code so it can't be read in View Source without the card |
-| Played alone or in a small group | Every puzzle solvable by one person on one device; tiered hints; include a solo run in the 22 Dec playtest |
+| Too little time before the freeze | Iterative delivery: every iteration is a complete, releasable game |
+| Too easy for an experienced solver | Blind playtest on 22 Dec; harder riddles in later iterations |
+| Some players left out | Mixed difficulty; parallel riddles once there are enough of them |
+| Answers or personal content read from the public site, by people or AI tools | All content encrypted under the card's access code, answers as key-derivation inputs (see `SECURITY.md`) |
+| Answer brute-forced by someone holding the card | Slow PBKDF2 per guess and author rules: no gate that is only a short number |
+| Card lost or QR code unreadable | Access code also printed in readable form for manual entry |
+| Phone keyboard or accent problems | Accent-insensitive normalisation before key derivation |
+| Slow answer check on older phones | Iteration count measured in iteration 1 and tuned, with a "checking…" state |
+| Played alone or in a small group | Every riddle solvable by one person on one device; tiered hints; a solo run in the blind playtest |

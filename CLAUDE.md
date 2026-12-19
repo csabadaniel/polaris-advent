@@ -47,12 +47,14 @@ Claude-Session: ...
 
 ## Conventions
 - Plain HTML, CSS and JavaScript (ES modules allowed), served as-is from `site/`, with `site/index.html` as the entry point. `site/` is the only deployed folder (`vercel.json` sets it as the output directory); everything the game needs must live there.
-- Developer docs go in `docs/`, which is never deployed. Keep anything players must not see, such as solutions, out of `site/`.
-- Scenes are data-driven: adding a scene means adding a data entry, not changing the engine.
-- Never ship a puzzle answer in plain text: shipped code, scene data and code comments hold only salted SHA-256 hashes of the normalised answer (lowercase, trimmed, accents and spacing removed), so input is accepted with or without accents. This only stops a casual peek at the page source, which is enough.
-- Plain-text answers are allowed in the developer docs under `docs/`, so the owner has a solution key.
-- Never write the gift recipient's name in the repo; personal details and in-jokes appear only where a puzzle needs them.
-- Record locations at area level only (Sopron, Budapest, London, Texas): never villages, schools or addresses, in docs, code or assets.
+- Developer docs go in `docs/`, riddle sources in `scenes/` and helper scripts in `tools/`; none of them is deployed. Keep anything players must not see, such as solutions, out of `site/`.
+- Scenes are data-driven: adding a scene means adding a data entry and rebuilding the encrypted game file, not changing the engine.
+- Work iteratively (see `docs/PLAN.md`): every iteration ships a complete, playable game (intro, riddles so far, outro).
+- Follow `docs/SECURITY.md`. Nothing in `site/` may reveal an answer, a hash of an answer, or any story, riddle or personal content in readable form: all of it ships only encrypted under the card's access code, and answers unlock later content through key derivation. Readable files in `site/` (landing page, engine, generic landmark drawings) stay generic.
+- Answers are normalised (accents removed, lowercased, only `a–z` and `0–9` kept), so input is accepted with or without accents. Follow the author rules in `docs/SECURITY.md`: no answer gate that is only a short number.
+- Plain-text riddle sources, answers and access codes live in `scenes/`, and solution notes in `docs/`. Neither is ever deployed.
+- Keep personal details out of the docs: no names, relationships, ages, gender or home area. Personal references appear only in the riddle sources under `scenes/`, and only where a riddle needs them.
+- Record locations at area level only (Hungary, Budapest, London, Texas): never towns, villages, schools or addresses, in docs, code or assets.
 - Design mobile first, desktop second, no TV: one column, large tap targets, bold visuals without miniature details (a phone gets passed around), every puzzle solvable by one person on one device, and respect `prefers-reduced-motion`.
 - Persist game state in `localStorage` with a safe fallback to memory, so a reload never loses progress.
 - Keep pages out of search engines (`<meta name="robots" content="noindex, nofollow">`).
