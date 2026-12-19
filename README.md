@@ -6,6 +6,7 @@ Polaris: an advent spy mission. A digital escape room for a Christmas game night
 - **Plan:** [docs/PLAN.md](docs/PLAN.md), covering the iterative approach, timeline, technical approach and roadmap.
 - **Security:** [docs/SECURITY.md](docs/SECURITY.md), covering how answers and content are protected on the public site.
 - **Adding scenes:** [docs/ADDING-A-SCENE.md](docs/ADDING-A-SCENE.md).
+- **Solutions:** [docs/SOLUTIONS.md](docs/SOLUTIONS.md).
 
 ## Running locally
 
@@ -17,7 +18,7 @@ Opening `site/index.html` directly as a `file://` page **won't work**: the answe
 
 - `site/` holds the game. This is the only folder that gets deployed.
 - `docs/` holds the context, plan and guides. It is never deployed.
-- `scenes/` will hold the plaintext riddle sources and `tools/` the build script that encrypts them into `site/`. Neither is deployed.
+- `scenes/` holds the plaintext riddle sources and access codes, and `tools/` the build script that encrypts them into `site/game.json` (`node tools/build.mjs`, see [docs/ADDING-A-SCENE.md](docs/ADDING-A-SCENE.md)). Neither is deployed.
 
 ## Deployment
 

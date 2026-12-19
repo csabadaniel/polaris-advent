@@ -29,13 +29,19 @@ All derivation uses PBKDF2-HMAC-SHA-256 and HKDF-SHA-256 from WebCrypto. Iterati
 - **Stage keys:** every stage of the game (intro and first riddle, each riddle's reward, the outro) has its own **random 256-bit key**, generated at build time.
 - **Content:** each stage's content (story, riddle, hints, images) is a JSON blob encrypted with AES-256-GCM under a key from `HKDF(stage key, "content")`, with a random 96-bit IV.
 - **First stage:** its stage key is wrapped (AES-GCM) under `HKDF(K0, "stage:start")`, so the card alone opens the intro and the first riddle.
+- **Binding:** every AES-GCM box carries additional authenticated data naming its place (`polaris:start`, `polaris:content:<stage id>`, `polaris:gate:<stage id>`), so boxes cannot be moved between places in the file.
+- **Stage ids** in the game file are opaque (`s1`, `s2`, …); author-facing stage names stay in `scenes/`.
+
+### Game file
+
+`site/game.json` holds the format version, a random build id, the iteration count, the game salt, the wrapped first stage key, and per stage its encrypted content and (except the last) its answer gate: the id of the next stage and the wrapped copies of its key. Nothing else is readable. The derivations live in one module, `site/js/crypto.js`, used by both the engine and the build script.
 
 ### Answer gates
 
 To open the stage after riddle *i*:
 
 1. The player's input is normalised: Unicode NFD, accents removed, lowercased, and everything except `a–z` and `0–9` dropped.
-2. `W = PBKDF2(password = UTF-8 bytes of the normalised input, salt = HKDF(stage key of riddle i, "gate:<riddle id>"), 600,000 iterations)`. The secret stage key becomes the salt, so a guess cannot be tested without it.
+2. `W = PBKDF2(password = UTF-8 bytes of the normalised input, salt = HKDF(stage key of riddle i, "gate:<stage id>"), 600,000 iterations)`. The secret stage key becomes the salt, so a guess cannot be tested without it.
 3. The game file holds one **wrapped copy of the next stage key per accepted answer** (for spelling variants), each AES-GCM-encrypted under the `W` that answer produces. The browser tries to unwrap each copy with its `W`.
 4. If one unwraps, the GCM authentication tag proves the answer was right, and the next stage's content is decrypted. If none does, the answer is wrong.
 
@@ -74,7 +80,7 @@ The design is **strong against everyone without the card**: crawlers, AI tools a
 ## Where things live
 
 - `scenes/`: plaintext riddle sources, accepted answers and access codes. In the private repo, **never deployed**. Personal clue material is written only here, and only where a riddle needs it.
-- `tools/`: the build script (Node 20 or later, no dependencies, no `package.json`). It reads `scenes/` and writes the encrypted game file into `site/`. The output is committed, because Vercel has no build step. Builds normally run in Claude's cloud sessions, which have Node; the owner needs Node only to build locally. Its run command goes in `CLAUDE.md` under "Build and test" once it exists.
+- `tools/`: the build script (Node 20.19 or later, no dependencies, no `package.json`). It reads `scenes/` and writes the encrypted game file into `site/`. The output is committed, because Vercel has no build step. Builds normally run in Claude's cloud sessions, which have Node; the owner needs Node only to build locally. How to run it is in `CLAUDE.md` under "Build and test" and in `ADDING-A-SCENE.md`.
 - **Rebuild, don't merge:** every build uses fresh random IVs and salts, so the whole game file changes each time and two branches that both rebuild will conflict on it. After merging `main`, rebuild instead of resolving that conflict by hand.
 - `site/`: the engine, the landing page and the encrypted game file. Public.
 - `docs/`: design and solution notes. Never deployed, and no personal profile.
@@ -84,7 +90,7 @@ The design is **strong against everyone without the card**: crawlers, AI tools a
 - **Previews** are built with a **test access code** kept in `scenes/`. Treat preview URLs as public: they are safe because only encrypted content ships.
 - **On 22 Dec**, after the blind playtest, the build script generates the **final access code** so the card and its QR code can be prepared. Previews keep using the test code until the **final build on 23 Dec**, which uses the final code. Test codes then no longer open the released game.
 - Optional after the release: delete old preview deployments in the Vercel dashboard, since they hold near-final content encrypted under the test code.
-- Defence in depth: `noindex` on every page, plus an `X-Robots-Tag: noindex, nofollow` header in `vercel.json` (added in iteration 1).
+- Defence in depth: `noindex` on every page, plus an `X-Robots-Tag: noindex, nofollow` header and `Referrer-Policy: no-referrer` in `vercel.json`.
 
 ## Not protected, by design
 
