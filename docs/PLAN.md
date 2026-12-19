@@ -17,8 +17,8 @@ The release date does not change: freeze on **23 Dec 2026**, play on **24 Dec**.
 | 19 Dec | Re-plan | Approve the new plan and security design | Plan, privacy clean-up, security design (`SECURITY.md`) |
 | 19–20 Dec | **Iteration 1** | Proofread intro, riddle and outro; play the preview on a phone (about 45 min) | Engine, build script, story outline, riddle 1, preview deploy |
 | 20–22 Dec | **Iterations 2…n**, one riddle each | Proofread and play each preview (about 30 min per riddle) | Next riddle, story tweaks, hints, escape-room features as time allows |
-| 22 Dec | Blind playtest | Timed test with 2–3 people who don't know the answers, including a solo run (about 1 h) | Difficulty tuning, fixes |
-| 23 Dec | **Freeze** | Print the card with the QR code and final access code (about 1 h) | Final access code, final build, check on phone and desktop; nothing new after this |
+| 22 Dec | Blind playtest, final access code | Timed test with 2–3 people who don't know the answers, including a solo run (about 1 h); prepare the card with the QR code and final access code (about 1 h) | Difficulty tuning, fixes; generate the final access code and the card's QR code |
+| 23 Dec | **Freeze** | Print the card | Final build with the final access code, check on phone and desktop; nothing new after this |
 | 24 Dec | Play | | |
 
 **Target:** 4–6 riddles by the freeze. **Minimum:** iteration 1, polished.
@@ -26,7 +26,7 @@ The release date does not change: freeze on **23 Dec 2026**, play on **24 Dec**.
 ## Iteration 1 scope
 
 - **Landing page:** generic and readable, asks for the access code (or takes it from the QR link). No personal content.
-- **Engine:** loads the encrypted game file, unlocks stages with the card and the answers (see `SECURITY.md`), renders story and riddle screens from data, saves progress in `localStorage` with a memory fallback, and has a host-only reset.
+- **Engine:** loads the encrypted game file, unlocks stages with the card and the answers (see `SECURITY.md`), renders story and riddle screens from data, saves progress in `localStorage` with a memory fallback, and has a reset through a hidden `#reset` link (with a confirmation) that clears local progress only.
 - **Build script** in `tools/`: encrypts the riddle sources in `scenes/` into `site/`, and generates access codes.
 - **Story:** the intro briefing, one riddle with tiered hints, and an outro that already works as an ending (the Polaris signal restored, then a personal message from the giver).
 - **Checks:** no console errors, works at about 390 px and at about 1440×900, `prefers-reduced-motion` respected, PBKDF2 cost measured on a phone.
@@ -46,9 +46,9 @@ Each one adds a riddle and, if there is time, one feature, in roughly this order
 
 Aim for a spread across iterations:
 
-- easy observation and search riddles that children and older relatives can lead;
-- medium ones (combination locks, ordering);
-- hard ones that challenge an experienced solver but still have a part others can do (ciphers, audio or visual tricks).
+- easy observation and search riddles that younger and older players in a mixed-age group can lead;
+- medium ones, the core of the game (combination locks, ordering, ciphers, audio or visual tricks);
+- at most one harder riddle, optional, that still has a part others can do.
 
 Example types: a clickable image search, a keyword cipher, a lock whose pieces are scattered across earlier screens, Morse in audio, a logic or ordering puzzle, a Hungarian word puzzle built on digraphs (`gy`, `sz`, `zs`).
 
@@ -77,10 +77,10 @@ Answers must follow the author rules in `SECURITY.md` (no gate that is only a sh
 | Risk | Mitigation |
 |---|---|
 | Too little time before the freeze | Iterative delivery: every iteration is a complete, releasable game |
-| Too easy for an experienced solver | Blind playtest on 22 Dec; harder riddles in later iterations |
+| Difficulty off target (too hard or too easy) | Blind playtest on 22 Dec; tiered hints; an optional harder riddle |
 | Some players left out | Mixed difficulty; parallel riddles once there are enough of them |
 | Answers or personal content read from the public site, by people or AI tools | All content encrypted under the card's access code, answers as key-derivation inputs (see `SECURITY.md`) |
-| Answer brute-forced by someone holding the card | Slow PBKDF2 per guess and author rules: no gate that is only a short number |
+| Answer brute-forced by someone holding the card | Accepted risk: it only spoils their own game. Slow PBKDF2 per guess adds friction, and the final gate follows the author rules (see `SECURITY.md`) |
 | Card lost or QR code unreadable | Access code also printed in readable form for manual entry |
 | Phone keyboard or accent problems | Accent-insensitive normalisation before key derivation |
 | Slow answer check on older phones | Iteration count measured in iteration 1 and tuned, with a "checking…" state |

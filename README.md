@@ -1,6 +1,6 @@
 # polaris-advent
 
-Polaris: an advent spy mission. A digital escape room for a Christmas family game night.
+Polaris: an advent spy mission. A digital escape room for a Christmas game night.
 
 - **Context:** [docs/CONTEXT.md](docs/CONTEXT.md), covering the players, the theme and the constraints.
 - **Plan:** [docs/PLAN.md](docs/PLAN.md), covering the iterative approach, timeline, technical approach and roadmap.

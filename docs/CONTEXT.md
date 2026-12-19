@@ -1,25 +1,16 @@
 # Context
 
-Background and constraints for **POLARIS**, a digital escape room given as a Secret Santa present.
+Background and constraints for **POLARIS**, a digital escape room for Christmas Eve 2026.
 
-## The gift
+## Occasion
 
-- **Recipient:** an escape-room fan. Personal details about the recipient are deliberately kept out of the repo (see Privacy).
-- **Occasion:** a Secret Santa exchange on **24 December 2026** (Christmas Eve).
-- **Format:** digital only, played in a browser. Nothing else gets printed apart from the card.
-- **Delivery:** a card that comes with the physical present. It carries a QR code with the link and the access code (see `SECURITY.md`).
-- **Ending:** the Secret Santa is revealed when the present is handed over, so the game's final message can be personal and signed.
+- **Date:** played on **24 December 2026** (Christmas Eve).
+- **Format:** digital only, played in a browser. The only printed item is the card.
+- **Delivery:** a card with a QR code that holds the link and the access code. The code is also printed in readable form (see `SECURITY.md`).
 
-## Interests
+## Themes
 
-General interests that riddles and the story can draw on:
-
-- **Reading and screen:** fantasy, mystery and some history. Favourites include *Harry Potter*, *Időfutár* and the TV series *Bones*. Use these as affectionate nods only, never their names, characters, quotes or art.
-- **Topics:** forensics and crime-scene investigation; architecture.
-- **Sport:** archery, horse riding, skiing.
-- **Travel:** cities and excursions rather than beaches, often by train.
-- **Animals:** dogs.
-- **Puzzle experience:** plays several Kosmos EXIT games a year, including their advent calendars, and a few physical escape rooms a year. Their groups usually finish around the time limit.
+- **Themes riddles can draw on:** fantasy, mystery, crime and forensics, history, architecture, sport (archery, horse riding, skiing), travel (cities, trains), pets.
 
 ## Locations
 
@@ -28,11 +19,11 @@ General interests that riddles and the story can draw on:
 
 ## Players
 
-- **Unpredictable group:** a wider family group of about 8 (children to adults, all Hungarian speakers), a smaller group, or a single player.
+- **Unpredictable group:** about 8 players of mixed ages (children to adults, all Hungarian speakers), a smaller group, or a single player.
 - **Device:** design **mobile first** (about 390 px wide, portrait), with desktop as secondary. No TV.
 - **Every puzzle is solvable by one person on one device.** Phones are never required alongside another screen.
 - **Visuals can be passed around:** bold and high-contrast, with no miniature details and no reliance on pinch-zoom. Story and clue text comes in short chunks one person can read aloud.
-- **Difficulty:** hard enough to challenge an experienced solver, but no puzzle shuts anyone out: each one has entry points (spotting, counting, listening) that younger and older players can take on.
+- **Difficulty:** medium, like typical escape-room board games and physical venues. No puzzle shuts anyone out: each has entry points (spotting, counting, listening) for younger and older players.
 
 ## Language
 
